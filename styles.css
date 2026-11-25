@@ -1,0 +1,829 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — DIARIO DE ESTUDIO
+   PALETA CROMÁTICA OFICIAL DUOLINGO & DESIGN TOKENS
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+  /* ==========================================================================
+     PALETA DE MARCA DUOLINGO (OFICIAL)
+     ========================================================================== */
+  --duo-green: #58cc02;
+  /* Verde Plumas Duo */
+  --duo-green-hover: #61e002;
+  --duo-green-shadow: #46a302;
+  /* Sombra 3D botón verde */
+  --duo-green-light: #e5f9d2;
+  /* Fondo claro verde */
+  --duo-green-dark: #2a6601;
+
+  --duo-orange: #ff9600;
+  /* Naranja Fuego / Racha */
+  --duo-orange-hover: #ffaa1a;
+  --duo-orange-shadow: #e58500;
+  /* Sombra 3D botón naranja */
+  --duo-orange-light: #ffedd5;
+  --duo-orange-glow: rgba(255, 150, 0, 0.4);
+
+  --duo-yellow: #ffc800;
+  /* Amarillo Corona / Oro */
+  --duo-yellow-hover: #ffd226;
+  --duo-yellow-shadow: #e5a500;
+  --duo-yellow-light: #fff8d6;
+  --duo-yellow-text: #92400e;
+
+  --duo-blue: #1cb0f6;
+  /* Azul Gema / Energía */
+  --duo-blue-hover: #38bbf8;
+  --duo-blue-shadow: #1899d6;
+  --duo-blue-light: #ddf4ff;
+
+  --duo-red: #ff4b4b;
+  /* Rojo Peligro / Cancelar */
+  --duo-red-hover: #ff6666;
+  --duo-red-shadow: #ea2b2b;
+  --duo-red-light: #ffe5e5;
+
+  /* Superficies y Neutros Duolingo */
+  --duo-white: #ffffff;
+  --duo-gray-bg: #f7f7f7;
+  /* Fondo de la app */
+  --duo-gray-subtle: #f0f0f0;
+  --duo-gray-border: #e5e5e5;
+  /* Borde 2px tarjetas */
+  --duo-gray-shadow: #cecece;
+  /* Sombra 3D tarjetas */
+  --duo-charcoal: #3c3c3c;
+  /* Texto principal */
+  --duo-muted: #777777;
+  /* Texto secundario */
+
+  /* ==========================================================================
+     MAPEO SEMÁNTICO (MODO CLARO)
+     ========================================================================== */
+  --color-primary: var(--duo-green);
+  --color-primary-hover: var(--duo-green-hover);
+  --color-primary-shadow: var(--duo-green-shadow);
+  --color-primary-light: var(--duo-green-light);
+  --color-on-primary: var(--duo-white);
+
+  /* Fuego y Racha */
+  --color-flame: var(--duo-orange);
+  --color-flame-hover: var(--duo-orange-hover);
+  --color-flame-shadow: var(--duo-orange-shadow);
+  --color-flame-light: var(--duo-orange-light);
+  --color-flame-glow: var(--duo-orange-glow);
+
+  --color-streak-at-risk-bg: var(--duo-yellow-light);
+  --color-streak-at-risk-text: var(--duo-yellow-text);
+  --color-streak-at-risk-border: var(--duo-yellow-shadow);
+
+  --color-streak-broken-bg: var(--duo-gray-subtle);
+  --color-streak-broken-text: var(--duo-muted);
+  --color-streak-broken-border: var(--duo-gray-border);
+
+  /* Superficies */
+  --color-bg-app: var(--duo-gray-bg);
+  --color-bg-surface: var(--duo-white);
+  --color-bg-subtle: var(--duo-white);
+
+  /* Bordes 3D */
+  --color-border: var(--duo-gray-border);
+  --color-border-bottom: var(--duo-gray-shadow);
+  --color-border-focus: var(--duo-blue);
+
+  /* Tipografía */
+  --color-text-main: var(--duo-charcoal);
+  --color-text-muted: var(--duo-muted);
+  --color-text-inverse: var(--duo-white);
+
+  /* Destructivo */
+  --color-danger: var(--duo-red);
+  --color-danger-light: var(--duo-red-light);
+  --color-danger-shadow: var(--duo-red-shadow);
+
+  /* Radios de curvatura pronunciados (Duolingo Style) */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 9999px;
+
+  /* Espaciado modular (Base 8px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Tipografía redondeada y gruesa */
+  --font-family-base: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Transiciones táctiles */
+  --transition-snappy: 120ms cubic-bezier(0.2, 0.8, 0.4, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   MODO OSCURO DUOLINGO (NIGHT OWL THEME)
+   ========================================================================== */
+[data-theme="dark"] {
+  --duo-night-bg: #131f24;
+  /* Fondo noche Duolingo */
+  --duo-night-card: #1b2a32;
+  /* Tarjeta noche */
+  --duo-night-border: #283e4a;
+  /* Borde tarjeta */
+  --duo-night-shadow: #142028;
+  /* Sombra 3D tarjeta */
+  --duo-night-input: #101b20;
+  /* Fondo inputs */
+
+  --color-bg-app: var(--duo-night-bg);
+  --color-bg-surface: var(--duo-night-card);
+  --color-bg-subtle: var(--duo-night-input);
+
+  --color-border: var(--duo-night-border);
+  --color-border-bottom: var(--duo-night-shadow);
+  --color-border-focus: var(--duo-blue);
+
+  --color-text-main: #f1f7fb;
+  --color-text-muted: #9bb0be;
+  --color-text-inverse: #131f24;
+
+  --color-streak-at-risk-bg: rgba(255, 200, 0, 0.12);
+  --color-streak-at-risk-text: #ffd54f;
+  --color-streak-at-risk-border: rgba(255, 200, 0, 0.35);
+
+  --color-streak-broken-bg: #18252c;
+  --color-streak-broken-text: #78909c;
+  --color-streak-broken-border: #243740;
+
+  --color-flame-light: rgba(255, 150, 0, 0.15);
+  --color-primary-light: rgba(88, 204, 2, 0.15);
+  --color-danger-light: rgba(255, 75, 75, 0.15);
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-app);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-snappy), color var(--transition-snappy);
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================== */
+.app-wrapper {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header Duolingo */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0 var(--space-6);
+  border-bottom: 2px solid var(--color-border);
+  margin-bottom: var(--space-6);
+}
+
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.app-header__title {
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+  text-shadow: 0 2px 0 var(--color-primary-shadow);
+}
+
+[data-theme="dark"] .app-header__title {
+  text-shadow: none;
+}
+
+/* Botón 3D Toggle de Tema */
+.btn-theme-toggle {
+  background: var(--color-bg-surface);
+  border: 2px solid var(--color-border);
+  border-bottom: 4px solid var(--color-border-bottom);
+  border-radius: var(--radius-pill);
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  cursor: pointer;
+  color: var(--color-text-main);
+  transition: transform var(--transition-snappy), border-bottom-width var(--transition-snappy), filter var(--transition-snappy);
+}
+
+.btn-theme-toggle:hover {
+  transform: translateY(-2px);
+  border-bottom-width: 5px;
+  filter: brightness(1.05);
+}
+
+.btn-theme-toggle:active {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+}
+
+/* Grid Dashboard */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .main-layout {
+    grid-template-columns: 390px 1fr;
+    align-items: start;
+    gap: var(--space-8);
+  }
+}
+
+.main-layout__primary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.main-layout__secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ==========================================================================
+   MASCOTA DUOLINGO: BÚHO DUO (ILUSTRACIÓN SVG PURA)
+   ========================================================================== */
+.duo-mascot {
+  display: inline-block;
+  vertical-align: middle;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.duo-mascot--header {
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+}
+
+.duo-mascot--header:hover {
+  transform: rotate(-10deg) scale(1.15);
+}
+
+.duo-mascot--hero {
+  width: 96px;
+  height: 96px;
+  margin-bottom: var(--space-2);
+  animation: duoBounce 3s ease-in-out infinite;
+}
+
+.duo-mascot--empty {
+  width: 110px;
+  height: 110px;
+  margin-bottom: var(--space-3);
+  animation: duoGentleFloat 4s ease-in-out infinite;
+}
+
+.duo-mascot--wiggle {
+  animation: duoWiggle 0.6s ease-in-out;
+}
+
+@keyframes duoBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes duoGentleFloat {
+
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(3deg) translateY(-6px);
+  }
+}
+
+@keyframes duoWiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-12deg) scale(1.12);
+  }
+
+  75% {
+    transform: rotate(12deg) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .duo-mascot--hero,
+  .duo-mascot--empty,
+  .duo-mascot--wiggle {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   WIDGET HERO DE RACHA DUOLINGO 3D
+   ========================================================================== */
+.streak-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--color-border);
+  border-bottom: 5px solid var(--color-border-bottom);
+  background-color: var(--color-bg-surface);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+  transition: all var(--transition-snappy);
+  position: relative;
+  overflow: hidden;
+}
+
+.streak-hero__mascot-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-1);
+}
+
+.streak-hero__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.streak-hero__icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.streak-hero__flame {
+  font-size: 3.5rem;
+  line-height: 1;
+  display: inline-block;
+  filter: drop-shadow(0 4px 10px var(--color-flame-glow));
+  transition: transform var(--transition-normal);
+}
+
+.streak-hero__number {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--duo-orange);
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 0 var(--duo-orange-shadow);
+}
+
+[data-theme="dark"] .streak-hero__number {
+  text-shadow: none;
+}
+
+.streak-hero__label {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: var(--space-1);
+}
+
+.streak-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 800;
+  background-color: var(--color-primary-light);
+  color: var(--duo-green-dark);
+  border: 2px solid var(--color-primary);
+  text-align: center;
+}
+
+[data-theme="dark"] .streak-hero__badge {
+  color: var(--duo-green);
+}
+
+/* Estado Activo: Duo en llamas */
+.streak-hero--active {
+  background: linear-gradient(180deg, var(--color-flame-light) 0%, var(--color-bg-surface) 100%);
+  border-color: var(--duo-orange);
+  border-bottom-color: var(--duo-orange-shadow);
+  box-shadow: 0 10px 25px -5px var(--color-flame-glow);
+}
+
+/* Estado En Riesgo (Hoy pendiente, ayer sí estudió) */
+.streak-hero--at-risk {
+  background: linear-gradient(180deg, var(--duo-yellow-light) 0%, var(--color-bg-surface) 100%);
+  border-color: var(--duo-yellow);
+  border-bottom-color: var(--duo-yellow-shadow);
+}
+
+.streak-hero--at-risk .streak-hero__badge--warning {
+  background-color: var(--color-streak-at-risk-bg);
+  color: var(--color-streak-at-risk-text);
+  border-color: var(--duo-yellow-shadow);
+}
+
+.streak-hero--at-risk .streak-hero__flame {
+  animation: flamePop 1.8s ease-in-out infinite;
+}
+
+/* Estado Roto (0 días) */
+.streak-hero--broken .streak-hero__flame--dimmed {
+  filter: grayscale(100%);
+  opacity: 0.35;
+}
+
+.streak-hero--broken .streak-hero__number {
+  color: var(--color-text-muted);
+  text-shadow: none;
+}
+
+.streak-hero--broken .streak-hero__badge--neutral {
+  background-color: var(--color-streak-broken-bg);
+  color: var(--color-streak-broken-text);
+  border-color: var(--color-border);
+}
+
+@keyframes flamePop {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-hero--at-risk .streak-hero__flame {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   TARJETAS Y FORMULARIOS 3D ESTILO DUOLINGO
+   ========================================================================== */
+.card {
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--color-border);
+  border-bottom: 5px solid var(--color-border-bottom);
+  padding: var(--space-6);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+.card__title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--color-text-main);
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.02em;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-input {
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-subtle);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-snappy), background-color var(--transition-snappy);
+  outline: none;
+}
+
+.form-input:focus {
+  background-color: var(--color-bg-surface);
+  border-color: var(--duo-blue);
+  box-shadow: 0 0 0 3px var(--duo-blue-light);
+}
+
+.form-input.is-invalid {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-light);
+}
+
+.form-error {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--color-danger);
+  min-height: 18px;
+}
+
+/* ==========================================================================
+   BOTONES DUOLINGO 3D TÁCTILES (EFECTO POP/CLICK)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 50px;
+  padding: 0 var(--space-6);
+  font-family: var(--font-family-base);
+  font-size: 1.0625rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  position: relative;
+  transition: transform var(--transition-snappy), filter var(--transition-snappy), border-bottom-width var(--transition-snappy);
+}
+
+/* Botón Verde Primario 3D */
+.btn-primary {
+  background-color: var(--duo-green);
+  color: var(--duo-white);
+  border-bottom: 4px solid var(--duo-green-shadow);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  border-bottom-width: 5px;
+}
+
+.btn-primary:active {
+  transform: translateY(4px);
+  border-bottom-width: 0;
+  margin-bottom: 4px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Focus visible para accesibilidad WCAG 2.1 AA */
+.btn:focus-visible,
+.btn-theme-toggle:focus-visible,
+.form-input:focus-visible,
+.btn-destructive:focus-visible {
+  outline: 3px solid var(--duo-blue);
+  outline-offset: 2px;
+}
+
+/* Botón destructivo 3D (Papelera) */
+.btn-destructive {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 2px solid transparent;
+  padding: var(--space-2);
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-snappy);
+}
+
+.btn-destructive:hover,
+.btn-destructive:focus-visible {
+  background-color: var(--color-danger-light);
+  border-color: var(--color-danger);
+  border-bottom: 3px solid var(--color-danger-shadow);
+  color: var(--color-danger);
+  transform: translateY(-2px);
+}
+
+.btn-destructive:active {
+  transform: translateY(2px);
+  border-bottom-width: 0;
+}
+
+/* ==========================================================================
+   FEED DE HISTORIAL DE SESIONES
+   ========================================================================== */
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.history-header__title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--color-text-main);
+  letter-spacing: -0.02em;
+}
+
+.badge-counter {
+  font-size: 0.8125rem;
+  font-weight: 900;
+  color: var(--duo-blue);
+  background-color: var(--duo-blue-light);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--duo-blue);
+}
+
+[data-theme="dark"] .badge-counter {
+  background-color: rgba(28, 176, 246, 0.15);
+}
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Tarjeta de Sesión 3D */
+.session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background-color: var(--color-bg-surface);
+  border: 2px solid var(--color-border);
+  border-bottom: 4px solid var(--color-border-bottom);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+  transition: transform var(--transition-snappy), border-color var(--transition-snappy), border-bottom-color var(--transition-snappy);
+}
+
+.session-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--duo-green);
+  border-bottom-color: var(--duo-green-shadow);
+}
+
+.session-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.session-item__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.session-item__date {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+.badge-minutes {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background-color: var(--duo-yellow-light);
+  color: #92400e;
+  border: 1.5px solid var(--duo-yellow-shadow);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+  border-radius: var(--radius-pill);
+}
+
+[data-theme="dark"] .badge-minutes {
+  background-color: rgba(255, 200, 0, 0.15);
+  color: #ffd54f;
+}
+
+.session-item__topic {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   ESTADO VACÍO (EMPTY STATE) CON DUO
+   ========================================================================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.empty-state__title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--color-text-main);
+  margin-bottom: var(--space-2);
+}
+
+.empty-state__description {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  max-width: 360px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.app-footer {
+  margin-top: var(--space-12);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  border-top: 2px solid var(--color-border);
+}
+
+.app-footer__text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}

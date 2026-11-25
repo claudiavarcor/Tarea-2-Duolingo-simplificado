@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diario de Estudio — Registra tu progreso y mantén tu racha</title>
+  <!-- Fuente Nunito para la estética redondeada de Duolingo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Encabezado de la Aplicación -->
+    <header class="app-header">
+      <div class="app-header__logo">
+        <div id="header-mascot" class="app-header__mascot" aria-label="Mascota Duo el Búho" title="¡Hola! Soy Duo">
+          <svg class="duo-mascot duo-mascot--header" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Patitas -->
+            <ellipse cx="44" cy="110" rx="14" ry="6" fill="#FF9600"/>
+            <ellipse cx="76" cy="110" rx="14" ry="6" fill="#FF9600"/>
+            <!-- Cuerpo -->
+            <rect x="20" y="24" width="80" height="84" rx="40" fill="#58CC02"/>
+            <rect x="24" y="28" width="72" height="76" rx="36" fill="#61E002"/>
+            <!-- Pancita -->
+            <path d="M38 68C38 54 82 54 82 68C82 88 74 98 60 98C46 98 38 88 38 68Z" fill="#78D824"/>
+            <!-- Alitas -->
+            <path d="M20 54C12 62 12 78 20 86C23 80 23 62 20 54Z" fill="#46A302"/>
+            <path d="M100 54C108 62 108 78 100 86C97 80 97 62 100 54Z" fill="#46A302"/>
+            <!-- Ojos abiertos y felices -->
+            <circle cx="43" cy="46" r="19" fill="#46A302"/>
+            <circle cx="77" cy="46" r="19" fill="#46A302"/>
+            <circle cx="43" cy="46" r="15" fill="#FFFFFF"/>
+            <circle cx="77" cy="46" r="15" fill="#FFFFFF"/>
+            <circle cx="45" cy="46" r="8" fill="#3C3C3C"/>
+            <circle cx="75" cy="46" r="8" fill="#3C3C3C"/>
+            <circle cx="42" cy="43" r="3.5" fill="#FFFFFF"/>
+            <circle cx="72" cy="43" r="3.5" fill="#FFFFFF"/>
+            <!-- Pico anaranjado Duolingo -->
+            <path d="M60 48L49 58H71L60 48Z" fill="#FF9600"/>
+            <path d="M60 64L49 58H71L60 64Z" fill="#E58500"/>
+          </svg>
+        </div>
+        <h1 class="app-header__title">Diario de Estudio</h1>
+      </div>
+      <button 
+        type="button" 
+        id="theme-toggle" 
+        class="btn-theme-toggle" 
+        aria-label="Alternar entre modo claro y modo oscuro"
+        title="Cambiar tema visual"
+      >
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <!-- Contenedor Principal: Split Dashboard en Desktop -->
+    <main class="main-layout">
+      <!-- Columna Izquierda: Widget de Racha y Formulario -->
+      <div class="main-layout__primary">
+        <!-- Widget Hero de la Racha (🔥) con Búho Duo reactivo -->
+        <section 
+          id="streak-widget" 
+          class="streak-hero streak-hero--broken" 
+          aria-live="polite" 
+          aria-atomic="true"
+        >
+          <!-- Contenedor reactivo de la mascota Duo el Búho -->
+          <div id="streak-mascot-container" class="streak-hero__mascot-wrapper"></div>
+
+          <div class="streak-hero__row">
+            <div class="streak-hero__icon-wrapper">
+              <span id="streak-flame" class="streak-hero__flame streak-hero__flame--dimmed" aria-hidden="true">🔥</span>
+            </div>
+            <div class="streak-hero__content">
+              <div id="streak-count" class="streak-hero__number">0</div>
+              <div id="streak-label" class="streak-hero__label">Días de racha</div>
+            </div>
+          </div>
+
+          <div id="streak-badge" class="streak-hero__badge streak-hero__badge--neutral">
+            Comienza hoy tu primera sesión
+          </div>
+        </section>
+
+        <!-- Formulario de Registro de Sesión 3D -->
+        <section class="card form-card" aria-labelledby="form-title">
+          <h2 id="form-title" class="card__title">Registrar Sesión</h2>
+          <form id="session-form" novalidate>
+            <div class="form-group">
+              <label for="session-date" class="form-label">Fecha de estudio</label>
+              <input 
+                type="date" 
+                id="session-date" 
+                name="date" 
+                class="form-input" 
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="session-topic" class="form-label">¿Qué has estudiado?</label>
+              <input 
+                type="text" 
+                id="session-topic" 
+                name="topic" 
+                class="form-input" 
+                placeholder="Ej. Algoritmos, Vocabulario inglés..." 
+                required
+                autocomplete="off"
+              >
+              <span id="topic-error" class="form-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="session-minutes" class="form-label">Tiempo dedicado (minutos)</label>
+              <input 
+                type="number" 
+                id="session-minutes" 
+                name="minutes" 
+                class="form-input" 
+                placeholder="Ej. 45" 
+                min="1" 
+                step="1"
+                required
+              >
+              <span id="minutes-error" class="form-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <span>Guardar Sesión</span>
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Columna Derecha: Feed del Historial de Sesiones -->
+      <section class="main-layout__secondary" aria-labelledby="history-title">
+        <div class="history-header">
+          <h2 id="history-title" class="history-header__title">Historial de Sesiones</h2>
+          <span id="session-counter" class="badge-counter" aria-label="Total de sesiones registradas">0 sesiones</span>
+        </div>
+
+        <!-- Contenedor dinámico de sesiones o estado vacío con Duo -->
+        <div id="session-list" class="session-list" role="feed" aria-busy="false">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página accesible -->
+    <footer class="app-footer">
+      <p class="app-footer__text">
+        Diario de Estudio • Datos almacenados localmente en este navegador.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
